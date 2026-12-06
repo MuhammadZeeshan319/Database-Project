@@ -1,0 +1,4 @@
+FROM python:3.12-slim
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r /tmp/requirements.txt
+ENV PYTHONUNBUFFERED=1

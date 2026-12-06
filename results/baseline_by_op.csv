@@ -1,0 +1,17 @@
+label,clients,operation,ops,share_pct,avg_latency_ms,p95_latency_ms,rejected,errors
+baseline,1,read_enrollments,25419,65.0,2.818,8.217,0,0
+baseline,1,read_catalog,3926,10.0,2.376,6.868,0,0
+baseline,1,insert_request,5920,15.1,2.698,7.592,0,0
+baseline,1,register,3824,9.8,21.627,64.965,0,0
+baseline,4,read_enrollments,47279,65.2,5.297,15.753,0,0
+baseline,4,read_catalog,7239,10.0,4.635,14.702,0,0
+baseline,4,insert_request,10870,15.0,5.294,15.881,0,0
+baseline,4,register,7171,9.9,52.668,147.036,0,0
+baseline,8,read_enrollments,36336,64.9,11.776,36.107,0,0
+baseline,8,read_catalog,5487,9.8,10.605,34.9,0,0
+baseline,8,insert_request,8510,15.2,11.432,36.009,0,0
+baseline,8,register,5615,10.0,152.292,395.234,0,0
+baseline,16,read_enrollments,48514,64.9,22.012,69.903,0,0
+baseline,16,read_catalog,7503,10.0,20.393,66.283,0,0
+baseline,16,insert_request,11213,15.0,22.355,72.134,0,0
+baseline,16,register,7545,10.1,186.378,437.116,2,0

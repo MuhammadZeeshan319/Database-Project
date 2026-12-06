@@ -1,0 +1,48 @@
+# Deliverable 1 - single-node baseline.
+# `docker compose up -d` starts only MongoDB. The `tools` service (generator,
+# load generator, charts) is started on demand with `docker compose run`.
+name: riphah-baseline
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: riphah-mongo
+    # Single node, but started as a one-member replica set so that the critical
+    # operation can use a multi-document transaction and w:"majority" - exactly
+    # the same code that will run on the sharded cluster in Deliverable 2.
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "1"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2g
+    healthcheck:
+      # Initiates the one-member replica set on first start, then reports healthy.
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'mongo:27017'}]}).ok }"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  tools:
+    build: ./tools
+    profiles: ["tools"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URI: "mongodb://mongo:27017/?replicaSet=rs0"
+    volumes:
+      - ./:/work
+    working_dir: /work
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+
+volumes:
+  mongo-data:
