@@ -20,7 +20,7 @@ and presents the **design** of the sharded, replicated cluster that is built in 
 | `src/plot_results.py` | Draws the throughput / latency chart |
 | `src/sample_cpu.sh` | Optional: samples container CPU during a run (run on the host) |
 | `results/` | `baseline.csv` (results table), `baseline_runs.csv`, `baseline_by_op.csv`, `baseline_chart.png`, `baseline_docker_stats.csv` |
-| `docs/` | Design document and slides (`.docx`/`.pptx` + PDF), design diagram |
+| `docs/` | `Part A Report` and `Part A Presentation` (`.docx`/`.pptx` + PDF), design diagram; `Final Report` and `Final Presentation` combine Parts A, B and C |
 
 ## Run it from a clean clone
 
@@ -104,7 +104,7 @@ waiting time. Numbers depend on the machine: re-running on different hardware wi
 | `src/explain_routing.py` | `explain()` of targeted and scatter-gather queries through `mongos` |
 | `src/probe_latency.py` | Single-client probe: router hop, `w:1` vs `w:"majority"`, single-shard vs cross-shard registration |
 | `src/compare.py` | Baseline-versus-cluster table (`results/comparison.csv`, `comparison_by_op.csv`) |
-| `docs/Build_Report_Deliverable2.pdf`, `docs/Slides_Deliverable2.pptx` | Build report (2 pages) and slides (8); generators in `docs/build/` |
+| `docs/Part B Report.pdf`, `docs/Part B Presentation.pptx` | Build report (2 pages + cover) and slides (8); generators `docs/build/build_reports.js` and `build_presentations.js` |
 
 Stop the baseline first (`docker compose down`); both use a lot of the laptop. Then:
 
@@ -180,8 +180,14 @@ Results on the test laptop:
   restarted while it was down never served again. Recovery took 6 s after the config server restarted.
 - After all tests, all 900 courses satisfy `enrolled <= capacity` and `enrolled` = number of registrations.
 
-Documents: `docs/Final_Report_Deliverable3.pdf` (5 pages with cover, includes the scorecard),
-`docs/Slides_Deliverable3.pptx` (8 slides), `docs/Individual_Reflections_Deliverable3.docx` (one section per member).
+Documents: `docs/Part C Report.pdf` (5 pages with cover, includes the scorecard),
+`docs/Part C Presentation.pptx` (8 slides), `docs/Part C Individual Reflections.docx` (one section per member).
+
+## Combined documents
+
+`docs/Final Report.pdf` (12 pages: all of Parts A, B and C) and `docs/Final Presentation.pptx`
+(23 slides: all three decks). Rebuild every report and deck with `node docs/build/build_reports.js`
+and `node docs/build/build_presentations.js`.
 
 ## Contributors
 

@@ -9,8 +9,9 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Times New Roman"
 
-COLORS = ["#2a5599", "#d9822b", "#3a9a5b"]
+COLORS = ["#000000", "#8c8c8c", "#cfcfcf"]   # black and greys (report style: all black)
 
 
 def load(label):
@@ -31,7 +32,8 @@ def main():
         tp = [float(r["throughput_ops_s"]) for r in rows]
         sd = [float(r["throughput_stdev"]) for r in rows]
         pos = [p - 0.4 + width * (i + 0.5) for p in x]
-        bars = a1.bar(pos, tp, width, yerr=sd, capsize=3, color=COLORS[i], label=l)
+        bars = a1.bar(pos, tp, width, yerr=sd, capsize=3, color=COLORS[i], edgecolor="black", label=l,
+                      error_kw={"ecolor": "#555555"})
         a1.bar_label(bars, fmt="%.0f", fontsize=8, padding=2)
         avg = [float(r["avg_latency_ms"]) for r in rows]
         p95 = [float(r["p95_latency_ms"]) for r in rows]
