@@ -1,4 +1,4 @@
-# Riphah Distributed Database — Deliverable 1: Design & Baseline
+# Riphah Distributed Database — Deliverables 1 and 2: Design, Baseline and Distributed Build
 
 Advanced Database Systems project. Team: Muhammad Zeeshan (56038), Farhan Ahmed (56193), Subhan Ahmed (55572).
 
@@ -91,6 +91,66 @@ Mean of 3 repeats, 60 s each.
 Throughput saturates at about 400 ops/s from 4 clients; MongoDB and the load generator together fill the
 laptop's two cores. The critical registration transaction is 10 % of operations but about 49 % of client
 waiting time. Numbers depend on the machine: re-running on different hardware will give different values.
+
+## Deliverable 2: the sharded cluster
+
+| Path | What it is |
+|---|---|
+| `docker-compose.cluster.yml` | 3 shards x 3-member replica sets (rsM, rsL, rsF), 1-member config server replica set, `mongos` (host port 27020), one-shot `init`, `tools` |
+| `cluster/init-cluster.sh` | Initiates the replica sets, adds the shards, tags each shard with its campus zone |
+| `cluster/show-distribution.js` | Shards, zone ranges and `getShardDistribution()` (also used in the live demo) |
+| `src/sharding.py` | Applied by `generate.py` when connected to `mongos`: primary shard rsM, `{campus, sid}` shard keys, one zone range per campus |
+| `src/verify_replication.py` | Counts every collection directly on every member of every shard |
+| `src/explain_routing.py` | `explain()` of targeted and scatter-gather queries through `mongos` |
+| `src/probe_latency.py` | Single-client probe: router hop, `w:1` vs `w:"majority"`, single-shard vs cross-shard registration |
+| `src/compare.py` | Baseline-versus-cluster table (`results/comparison.csv`, `comparison_by_op.csv`) |
+| `docs/Build_Report_Deliverable2.pdf`, `docs/Slides_Deliverable2.pptx` | Build report (2 pages) and slides (8); generators in `docs/build/` |
+
+Stop the baseline first (`docker compose down`); both use a lot of the laptop. Then:
+
+```bash
+# 1. start the cluster; the init service sets up replica sets, shards and zones (about 1 minute)
+docker compose -f docker-compose.cluster.yml up -d
+docker logs riphah-cluster-init-1          # ends with "cluster ready"
+
+# 2. load the same 272,100 documents through mongos (shards the empty collections first)
+docker compose -f docker-compose.cluster.yml run --rm tools python src/generate.py
+
+# 3. evidence: distribution, replication, routing, latency probe
+docker compose -f docker-compose.cluster.yml exec mongos mongosh --quiet /cluster/show-distribution.js
+docker compose -f docker-compose.cluster.yml run --rm tools python src/verify_replication.py
+docker compose -f docker-compose.cluster.yml run --rm tools python src/explain_routing.py
+docker compose -f docker-compose.cluster.yml run --rm tools python src/probe_latency.py --label cluster
+
+# 4. the identical benchmark (about 25 minutes on the test laptop), comparison and chart
+docker compose -f docker-compose.cluster.yml run --rm tools python src/run_benchmark.py --label cluster
+python src/compare.py
+python src/plot_results.py baseline cluster
+```
+
+To start again from nothing: `docker compose -f docker-compose.cluster.yml down -v`.
+
+**Deviation from the design:** the config server replica set has one member instead of three. On the 8 GB test
+laptop 13 mongo processes made the Docker VM swap and the Docker engine crash. The Docker VM was also capped at
+3 GB in `%USERPROFILE%\.wslconfig` so that Windows keeps enough memory.
+
+### Results (results/comparison.csv)
+
+| Clients | Baseline ops/s | Cluster ops/s | Baseline avg / p95 ms | Cluster avg / p95 ms |
+|---:|---:|---:|---:|---:|
+| 1 | 217.2 | 20.0 | 5.0 / 16.0 | 51.7 / 220.2 |
+| 4 | 403.1 | 41.3 | 10.0 / 39.1 | 99.9 / 429.5 |
+| 8 | 310.8 | 46.6 | 26.8 / 134.5 | 178.0 / 788.5 |
+| 16 | 415.4 | 31.3 | 38.6 / 162.6 | 637.8 / 2020.8 |
+
+![Baseline vs cluster](results/baseline_vs_cluster_chart.png)
+
+Distribution is 50 / 30 / 20 % (Main / Lahore / Faisalabad), as the campus zones require. All three members
+of every shard hold identical counts. Q2 is routed to one shard; the course roster and any query without
+`campus` are scatter-gather. The cluster is about 10 times slower on one laptop: router hop (7.3 vs 2.6 ms),
+majority acknowledgement (23 vs 6 ms), two-phase commit for the 50 % of registrations that are cross-shard
+(152 vs 27 ms), and 11 mongo processes sharing 2 CPU cores, which also caused elections with nothing killed
+(`results/cluster_elections.csv`). See the build report for the full analysis.
 
 ## Contributors
 

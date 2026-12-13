@@ -18,6 +18,7 @@ import time
 from pymongo import ASCENDING, MongoClient
 
 import config as C
+import sharding
 
 FIRST = ["Ali", "Ahmed", "Usman", "Bilal", "Hamza", "Zain", "Fatima", "Ayesha", "Hira", "Sana",
          "Maryam", "Zara", "Hassan", "Hussain", "Saad", "Omer", "Iqra", "Noor", "Areeba", "Danish",
@@ -51,6 +52,9 @@ def main():
 
     client = MongoClient(C.MONGO_URI)
     client.drop_database(C.DB_NAME)
+    sharded = sharding.is_mongos(client)
+    if sharded:                      # Deliverable 2: connected to mongos -> shard before loading
+        sharding.setup(client)
     db = client[C.DB_NAME]
     t0 = time.time()
 
@@ -126,7 +130,13 @@ def main():
     # ---- indexes (the enrollment index matches the planned shard key) -------
     db.students.create_index([("campus", ASCENDING), ("_id", ASCENDING)])
     db.enrollments.create_index([("campus", ASCENDING), ("sid", ASCENDING)])
-    db.enrollments.create_index([("sid", ASCENDING), ("cid", ASCENDING), ("semester", ASCENDING)], unique=True)
+    # "a student registers in a course at most once per semester". On a sharded collection a
+    # unique index must start with the shard key, so the cluster adds `campus` in front; the
+    # rule is the same because a student's campus never changes.
+    uniq = [("sid", ASCENDING), ("cid", ASCENDING), ("semester", ASCENDING)]
+    if sharded:
+        uniq = [("campus", ASCENDING)] + uniq
+    db.enrollments.create_index(uniq, unique=True)
     db.enrollments.create_index([("cid", ASCENDING), ("semester", ASCENDING)])
     db.requests.create_index([("campus", ASCENDING), ("sid", ASCENDING)])
 

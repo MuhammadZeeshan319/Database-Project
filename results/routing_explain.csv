@@ -1,0 +1,6 @@
+query,description,filter,mongos_stage,routing,shards_contacted,shard_names,n_returned,exec_ms,per_shard
+Q2_enrollments_by_shard_key,workload 65%: a student's enrollments (app sends campus + sid),"{""campus"": ""L"", ""sid"": 50011}",SINGLE_SHARD,targeted,1,rsL,8,39,"rsL: returned 8, keys 8, docs 8"
+Q4_course_by_id,workload 10%: course catalog lookup (unsharded collection),"{""_id"": ""L-PS218""}",SINGLE_SHARD,targeted,1,rsM,1,31,"rsM: returned 1, keys 1, docs 1"
+REG_take_seat,"workload 10% (critical), step 1: conditional seat update","{""_id"": ""L-PS218"", ""$expr"": {""$lt"": [""$enrolled"", ""$capacity""]}}",SINGLE_SHARD,targeted,1,rsM,1,18,"rsM: returned 1, keys 1, docs 1"
+Q2_without_campus,same question without the campus field (shard-key prefix missing),"{""sid"": 50011}",SHARD_MERGE,scatter-gather,3,rsM rsF rsL,8,1148,"rsM: returned 0, keys 0, docs 120000; rsF: returned 0, keys 0, docs 48000; rsL: returned 8, keys 0, docs 72000"
+Q3_course_roster,Q3 from the design: everyone enrolled in one course in one semester,"{""cid"": ""L-PS218"", ""semester"": ""2024-FA""}",SHARD_MERGE,scatter-gather,3,rsF rsL rsM,75,26,"rsF: returned 5, keys 5, docs 5; rsL: returned 54, keys 54, docs 54; rsM: returned 16, keys 16, docs 16"

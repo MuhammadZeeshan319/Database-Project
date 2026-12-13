@@ -1,0 +1,170 @@
+==== shards and zones ====
+rsM  rsM/sM1:27017,sM2:27017,sM3:27017  zones=["MAIN"]
+rsL  rsL/sL1:27017,sL2:27017,sL3:27017  zones=["LAHORE"]
+rsF  rsF/sF1:27017,sF2:27017,sF3:27017  zones=["FAISALABAD"]
+
+==== zone ranges ====
+riphah.enrollments   {"campus":"F","sid":{"$minKey":1}} -> {"campus":"F","sid":{"$maxKey":1}}  zone=FAISALABAD
+riphah.enrollments   {"campus":"L","sid":{"$minKey":1}} -> {"campus":"L","sid":{"$maxKey":1}}  zone=LAHORE
+riphah.enrollments   {"campus":"M","sid":{"$minKey":1}} -> {"campus":"M","sid":{"$maxKey":1}}  zone=MAIN
+riphah.requests      {"campus":"F","sid":{"$minKey":1}} -> {"campus":"F","sid":{"$maxKey":1}}  zone=FAISALABAD
+riphah.requests      {"campus":"L","sid":{"$minKey":1}} -> {"campus":"L","sid":{"$maxKey":1}}  zone=LAHORE
+riphah.requests      {"campus":"M","sid":{"$minKey":1}} -> {"campus":"M","sid":{"$maxKey":1}}  zone=MAIN
+riphah.students      {"campus":"F","_id":{"$minKey":1}} -> {"campus":"F","_id":{"$maxKey":1}}  zone=FAISALABAD
+riphah.students      {"campus":"L","_id":{"$minKey":1}} -> {"campus":"L","_id":{"$maxKey":1}}  zone=LAHORE
+riphah.students      {"campus":"M","_id":{"$minKey":1}} -> {"campus":"M","_id":{"$maxKey":1}}  zone=MAIN
+
+==== enrollments.getShardDistribution() ====
+Shard rsF at rsF/sF1:27017,sF2:27017,sF3:27017
+{
+  data: '5.47MiB',
+  docs: 48000,
+  chunks: 3,
+  'estimated data per chunk': '1.82MiB',
+  'estimated docs per chunk': 16000
+}
+---
+Shard rsM at rsM/sM1:27017,sM2:27017,sM3:27017
+{
+  data: '13.67MiB',
+  docs: 120000,
+  chunks: 2,
+  'estimated data per chunk': '6.83MiB',
+  'estimated docs per chunk': 60000
+}
+---
+Shard rsL at rsL/sL1:27017,sL2:27017,sL3:27017
+{
+  data: '8.2MiB',
+  docs: 72000,
+  chunks: 2,
+  'estimated data per chunk': '4.1MiB',
+  'estimated docs per chunk': 36000
+}
+---
+Totals
+{
+  data: '27.35MiB',
+  docs: 240000,
+  chunks: 7,
+  'Shard rsF': [
+    '20 % data',
+    '20 % docs in cluster',
+    '119B avg obj size on shard'
+  ],
+  'Shard rsM': [
+    '49.99 % data',
+    '50 % docs in cluster',
+    '119B avg obj size on shard'
+  ],
+  'Shard rsL': [
+    '29.99 % data',
+    '30 % docs in cluster',
+    '119B avg obj size on shard'
+  ]
+}
+
+==== students.getShardDistribution() ====
+Shard rsL at rsL/sL1:27017,sL2:27017,sL3:27017
+{
+  data: '1.41MiB',
+  docs: 9000,
+  chunks: 2,
+  'estimated data per chunk': '724KiB',
+  'estimated docs per chunk': 4500
+}
+---
+Shard rsF at rsF/sF1:27017,sF2:27017,sF3:27017
+{
+  data: '966KiB',
+  docs: 6000,
+  chunks: 3,
+  'estimated data per chunk': '322KiB',
+  'estimated docs per chunk': 2000
+}
+---
+Shard rsM at rsM/sM1:27017,sM2:27017,sM3:27017
+{
+  data: '2.35MiB',
+  docs: 15000,
+  chunks: 2,
+  'estimated data per chunk': '1.17MiB',
+  'estimated docs per chunk': 7500
+}
+---
+Totals
+{
+  data: '4.71MiB',
+  docs: 30000,
+  chunks: 7,
+  'Shard rsL': [
+    '29.99 % data',
+    '30 % docs in cluster',
+    '164B avg obj size on shard'
+  ],
+  'Shard rsF': [
+    '20 % data',
+    '20 % docs in cluster',
+    '164B avg obj size on shard'
+  ],
+  'Shard rsM': [
+    '50 % data',
+    '50 % docs in cluster',
+    '164B avg obj size on shard'
+  ]
+}
+
+==== requests.getShardDistribution() ====
+Shard rsF at rsF/sF1:27017,sF2:27017,sF3:27017
+{
+  data: '0B',
+  docs: 0,
+  chunks: 3,
+  'estimated data per chunk': '0B',
+  'estimated docs per chunk': 0
+}
+---
+Shard rsL at rsL/sL1:27017,sL2:27017,sL3:27017
+{
+  data: '0B',
+  docs: 0,
+  chunks: 2,
+  'estimated data per chunk': '0B',
+  'estimated docs per chunk': 0
+}
+---
+Shard rsM at rsM/sM1:27017,sM2:27017,sM3:27017
+{
+  data: '0B',
+  docs: 0,
+  chunks: 2,
+  'estimated data per chunk': '0B',
+  'estimated docs per chunk': 0
+}
+---
+Totals
+{
+  data: '0B',
+  docs: 0,
+  chunks: 7,
+  'Shard rsF': [
+    '0 % data',
+    '0 % docs in cluster',
+    '0B avg obj size on shard'
+  ],
+  'Shard rsL': [
+    '0 % data',
+    '0 % docs in cluster',
+    '0B avg obj size on shard'
+  ],
+  'Shard rsM': [
+    '0 % data',
+    '0 % docs in cluster',
+    '0B avg obj size on shard'
+  ]
+}
+
+==== unsharded collections (live on the primary shard) ====
+courses             900 docs on rsM
+faculty_public      600 docs on rsM
+faculty_payroll     600 docs on rsM

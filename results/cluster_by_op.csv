@@ -1,0 +1,17 @@
+label,clients,operation,ops,share_pct,avg_latency_ms,p95_latency_ms,rejected,errors
+cluster,1,read_enrollments,2350,65.3,25.664,79.501,0,0
+cluster,1,read_catalog,351,9.8,9.494,31.899,0,0
+cluster,1,insert_request,504,14.0,15.31,45.173,0,0
+cluster,1,register,395,11.0,273.984,945.598,0,0
+cluster,4,read_enrollments,4803,64.6,46.762,145.782,0,0
+cluster,4,read_catalog,732,9.8,20.683,64.637,0,0
+cluster,4,insert_request,1102,14.8,31.818,79.868,0,0
+cluster,4,register,796,10.7,562.315,1864.052,0,0
+cluster,8,read_enrollments,5441,64.8,88.251,293.234,0,0
+cluster,8,read_catalog,834,9.9,35.343,114.51,0,0
+cluster,8,insert_request,1269,15.1,65.764,190.754,0,0
+cluster,8,register,849,10.1,977.275,3612.813,0,0
+cluster,16,read_enrollments,3640,64.7,244.323,651.325,0,10
+cluster,16,read_catalog,602,10.7,58.506,145.471,0,0
+cluster,16,insert_request,823,14.6,176.858,498.164,0,1
+cluster,16,register,564,10.0,2591.663,13274.43,0,1

@@ -1,0 +1,526 @@
+{
+ "command": {
+  "find": "enrollments",
+  "filter": {
+   "cid": "L-PS218",
+   "semester": "2024-FA"
+  }
+ },
+ "explain": {
+  "queryPlanner": {
+   "mongosPlannerVersion": 1,
+   "winningPlan": {
+    "stage": "SHARD_MERGE",
+    "shards": [
+     {
+      "shardName": "rsF",
+      "connectionString": "rsF/sF1:27017,sF2:27017,sF3:27017",
+      "serverInfo": {
+       "host": "c916b67cf5b4",
+       "port": 27017,
+       "version": "7.0.45",
+       "gitVersion": "a52313e13ab55c9bddf7c3ff91dab286fa381796"
+      },
+      "namespace": "riphah.enrollments",
+      "indexFilterSet": false,
+      "parsedQuery": {
+       "$and": [
+        {
+         "cid": {
+          "$eq": "L-PS218"
+         }
+        },
+        {
+         "semester": {
+          "$eq": "2024-FA"
+         }
+        }
+       ]
+      },
+      "queryHash": "5D0188DB",
+      "planCacheKey": "67EABD27",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+       "stage": "SHARDING_FILTER",
+       "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "cid": 1,
+          "semester": 1
+         },
+         "indexName": "cid_1_semester_1",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "cid": [],
+          "semester": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "cid": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ],
+          "semester": [
+           "[\"2024-FA\", \"2024-FA\"]"
+          ]
+         }
+        }
+       }
+      },
+      "rejectedPlans": []
+     },
+     {
+      "shardName": "rsL",
+      "connectionString": "rsL/sL1:27017,sL2:27017,sL3:27017",
+      "serverInfo": {
+       "host": "f8bb46b2968d",
+       "port": 27017,
+       "version": "7.0.45",
+       "gitVersion": "a52313e13ab55c9bddf7c3ff91dab286fa381796"
+      },
+      "namespace": "riphah.enrollments",
+      "indexFilterSet": false,
+      "parsedQuery": {
+       "$and": [
+        {
+         "cid": {
+          "$eq": "L-PS218"
+         }
+        },
+        {
+         "semester": {
+          "$eq": "2024-FA"
+         }
+        }
+       ]
+      },
+      "queryHash": "5D0188DB",
+      "planCacheKey": "67EABD27",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+       "stage": "SHARDING_FILTER",
+       "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "cid": 1,
+          "semester": 1
+         },
+         "indexName": "cid_1_semester_1",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "cid": [],
+          "semester": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "cid": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ],
+          "semester": [
+           "[\"2024-FA\", \"2024-FA\"]"
+          ]
+         }
+        }
+       }
+      },
+      "rejectedPlans": []
+     },
+     {
+      "shardName": "rsM",
+      "connectionString": "rsM/sM1:27017,sM2:27017,sM3:27017",
+      "serverInfo": {
+       "host": "c116e5293672",
+       "port": 27017,
+       "version": "7.0.45",
+       "gitVersion": "a52313e13ab55c9bddf7c3ff91dab286fa381796"
+      },
+      "namespace": "riphah.enrollments",
+      "indexFilterSet": false,
+      "parsedQuery": {
+       "$and": [
+        {
+         "cid": {
+          "$eq": "L-PS218"
+         }
+        },
+        {
+         "semester": {
+          "$eq": "2024-FA"
+         }
+        }
+       ]
+      },
+      "queryHash": "5D0188DB",
+      "planCacheKey": "67EABD27",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+       "stage": "SHARDING_FILTER",
+       "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "cid": 1,
+          "semester": 1
+         },
+         "indexName": "cid_1_semester_1",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "cid": [],
+          "semester": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "cid": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ],
+          "semester": [
+           "[\"2024-FA\", \"2024-FA\"]"
+          ]
+         }
+        }
+       }
+      },
+      "rejectedPlans": []
+     }
+    ]
+   }
+  },
+  "executionStats": {
+   "nReturned": 75,
+   "executionTimeMillis": 26,
+   "totalKeysExamined": 75,
+   "totalDocsExamined": 75,
+   "executionStages": {
+    "stage": "SHARD_MERGE",
+    "nReturned": 75,
+    "executionTimeMillis": 26,
+    "totalKeysExamined": 75,
+    "totalDocsExamined": 75,
+    "totalChildMillis": 72,
+    "shards": [
+     {
+      "shardName": "rsF",
+      "executionSuccess": true,
+      "nReturned": 5,
+      "executionTimeMillis": 24,
+      "totalKeysExamined": 5,
+      "totalDocsExamined": 5,
+      "executionStages": {
+       "stage": "SHARDING_FILTER",
+       "nReturned": 5,
+       "executionTimeMillisEstimate": 25,
+       "works": 6,
+       "advanced": 5,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 1,
+       "chunkSkips": 0,
+       "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 5,
+        "executionTimeMillisEstimate": 25,
+        "works": 6,
+        "advanced": 5,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "docsExamined": 5,
+        "alreadyHasObj": 0,
+        "inputStage": {
+         "stage": "IXSCAN",
+         "nReturned": 5,
+         "executionTimeMillisEstimate": 25,
+         "works": 6,
+         "advanced": 5,
+         "needTime": 0,
+         "needYield": 0,
+         "saveState": 1,
+         "restoreState": 1,
+         "isEOF": 1,
+         "keyPattern": {
+          "cid": 1,
+          "semester": 1
+         },
+         "indexName": "cid_1_semester_1",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "cid": [],
+          "semester": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "cid": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ],
+          "semester": [
+           "[\"2024-FA\", \"2024-FA\"]"
+          ]
+         },
+         "keysExamined": 5,
+         "seeks": 1,
+         "dupsTested": 0,
+         "dupsDropped": 0
+        }
+       }
+      }
+     },
+     {
+      "shardName": "rsL",
+      "executionSuccess": true,
+      "nReturned": 54,
+      "executionTimeMillis": 24,
+      "totalKeysExamined": 54,
+      "totalDocsExamined": 54,
+      "executionStages": {
+       "stage": "SHARDING_FILTER",
+       "nReturned": 54,
+       "executionTimeMillisEstimate": 24,
+       "works": 55,
+       "advanced": 54,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 1,
+       "chunkSkips": 0,
+       "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 54,
+        "executionTimeMillisEstimate": 24,
+        "works": 55,
+        "advanced": 54,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "docsExamined": 54,
+        "alreadyHasObj": 0,
+        "inputStage": {
+         "stage": "IXSCAN",
+         "nReturned": 54,
+         "executionTimeMillisEstimate": 24,
+         "works": 55,
+         "advanced": 54,
+         "needTime": 0,
+         "needYield": 0,
+         "saveState": 1,
+         "restoreState": 1,
+         "isEOF": 1,
+         "keyPattern": {
+          "cid": 1,
+          "semester": 1
+         },
+         "indexName": "cid_1_semester_1",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "cid": [],
+          "semester": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "cid": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ],
+          "semester": [
+           "[\"2024-FA\", \"2024-FA\"]"
+          ]
+         },
+         "keysExamined": 54,
+         "seeks": 1,
+         "dupsTested": 0,
+         "dupsDropped": 0
+        }
+       }
+      }
+     },
+     {
+      "shardName": "rsM",
+      "executionSuccess": true,
+      "nReturned": 16,
+      "executionTimeMillis": 24,
+      "totalKeysExamined": 16,
+      "totalDocsExamined": 16,
+      "executionStages": {
+       "stage": "SHARDING_FILTER",
+       "nReturned": 16,
+       "executionTimeMillisEstimate": 24,
+       "works": 17,
+       "advanced": 16,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 1,
+       "chunkSkips": 0,
+       "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 16,
+        "executionTimeMillisEstimate": 24,
+        "works": 17,
+        "advanced": 16,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "docsExamined": 16,
+        "alreadyHasObj": 0,
+        "inputStage": {
+         "stage": "IXSCAN",
+         "nReturned": 16,
+         "executionTimeMillisEstimate": 24,
+         "works": 17,
+         "advanced": 16,
+         "needTime": 0,
+         "needYield": 0,
+         "saveState": 1,
+         "restoreState": 1,
+         "isEOF": 1,
+         "keyPattern": {
+          "cid": 1,
+          "semester": 1
+         },
+         "indexName": "cid_1_semester_1",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "cid": [],
+          "semester": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "cid": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ],
+          "semester": [
+           "[\"2024-FA\", \"2024-FA\"]"
+          ]
+         },
+         "keysExamined": 16,
+         "seeks": 1,
+         "dupsTested": 0,
+         "dupsDropped": 0
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "serverInfo": {
+   "host": "a0f0520913ed",
+   "port": 27017,
+   "version": "7.0.45",
+   "gitVersion": "a52313e13ab55c9bddf7c3ff91dab286fa381796"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "command": {
+   "find": "enrollments",
+   "filter": {
+    "cid": "L-PS218",
+    "semester": "2024-FA"
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "boKKClFGSKiZbBdoveW4rw==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1797181112,
+      "i": 1
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "riphah"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+   "clusterTime": {
+    "$timestamp": {
+     "t": 1797181112,
+     "i": 1
+    }
+   },
+   "signature": {
+    "hash": {
+     "$binary": {
+      "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "subType": "00"
+     }
+    },
+    "keyId": 0
+   }
+  },
+  "operationTime": {
+   "$timestamp": {
+    "t": 1797181101,
+    "i": 2
+   }
+  }
+ }
+}

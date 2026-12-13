@@ -1,0 +1,9 @@
+label,clients,operation,ops,share_pct,avg_latency_ms,p95_latency_ms,rejected,errors
+cluster_check_nosampler,1,read_enrollments,793,64.9,35.3,69.639,0,0
+cluster_check_nosampler,1,read_catalog,122,10.0,8.027,20.478,0,0
+cluster_check_nosampler,1,insert_request,189,15.5,11.857,38.707,0,0
+cluster_check_nosampler,1,register,118,9.7,209.834,975.86,0,0
+cluster_check_nosampler,16,read_enrollments,1499,64.6,151.003,618.8,0,0
+cluster_check_nosampler,16,read_catalog,246,10.6,48.962,121.176,0,0
+cluster_check_nosampler,16,insert_request,332,14.3,124.916,616.9,0,0
+cluster_check_nosampler,16,register,244,10.5,2432.151,16146.612,0,0

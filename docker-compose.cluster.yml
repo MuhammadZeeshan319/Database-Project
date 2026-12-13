@@ -1,0 +1,120 @@
+# Deliverable 2 - the sharded, replicated cluster.
+#
+#   docker compose -f docker-compose.cluster.yml up -d      # 13 mongo processes + init
+#
+# Topology (all on one laptop, one Docker network):
+#   cfgrs : cfg1                         config server replica set (one member - see note)
+#   rsM   : sM1, sM2, sM3                shard for the Main campus        (zone MAIN)
+#   rsL   : sL1, sL2, sL3                shard for the Lahore campus      (zone LAHORE)
+#   rsF   : sF1, sF2, sF3                shard for the Faisalabad campus  (zone FAISALABAD)
+#   mongos                               query router (host port 27020)
+#   init                                 one-shot: runs cluster/init-cluster.sh, then exits
+#
+# Note on the config server: the design has a 3-member config replica set. On the 8 GB test
+# laptop, 13 mongo processes made the Docker VM swap and the Docker engine stop responding, so
+# the config replica set runs with ONE member (a documented single point of failure, examined
+# in Deliverable 3, T4). The three shards keep three members each. To run the full design on a
+# bigger machine, add cfg2/cfg3 like cfg1 and list them in --configdb and init-cluster.sh.
+# The `tools` service (generator, benchmark, evidence scripts) runs on demand with
+# `docker compose -f docker-compose.cluster.yml run --rm tools ...`.
+name: riphah-cluster
+
+x-mongod: &mongod
+  image: mongo:7.0
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+    interval: 5s
+    timeout: 10s
+    retries: 30
+    start_period: 10s
+
+# Every mongod gets the smallest WiredTiger cache (0.25 GB) and the once-per-second diagnostic
+# sampler (FTDC) is switched off: 10 mongod processes have to fit in the 4 GB Docker VM. The whole dataset is ~100 MB, so it
+# still fits in cache on every shard.
+
+services:
+  # ---------------- config server replica set ----------------
+  cfg1:
+    <<: *mongod
+    command: ["mongod", "--configsvr", "--replSet", "cfgrs", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"]
+    volumes: [cfg1-data:/data/db]
+
+  # ---------------- shard rsM (Main) ----------------
+  sM1: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsM", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sM1-data:/data/db]}
+  sM2: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsM", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sM2-data:/data/db]}
+  sM3: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsM", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sM3-data:/data/db]}
+
+  # ---------------- shard rsL (Lahore) ----------------
+  sL1: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsL", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sL1-data:/data/db]}
+  sL2: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsL", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sL2-data:/data/db]}
+  sL3: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsL", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sL3-data:/data/db]}
+
+  # ---------------- shard rsF (Faisalabad) ----------------
+  sF1: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsF", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sF1-data:/data/db]}
+  sF2: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsF", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sF2-data:/data/db]}
+  sF3: {<<: *mongod, command: ["mongod", "--shardsvr", "--replSet", "rsF", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25", "--setParameter", "diagnosticDataCollectionEnabled=false"], volumes: [sF3-data:/data/db]}
+
+  # ---------------- router ----------------
+  mongos:
+    image: mongo:7.0
+    command: ["mongos", "--configdb", "cfgrs/cfg1:27017", "--port", "27017", "--bind_ip_all", "--setParameter", "diagnosticDataCollectionEnabled=false"]
+    ports:
+      - "27020:27017"
+    volumes:
+      - ./cluster:/cluster:ro
+    depends_on:
+      cfg1: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 10s
+
+  # ---------------- one-shot initialiser ----------------
+  init:
+    image: mongo:7.0
+    command: ["bash", "/cluster/init-cluster.sh"]
+    volumes:
+      - ./cluster:/cluster:ro
+    restart: "no"
+    depends_on:
+      cfg1: {condition: service_healthy}
+      sM1: {condition: service_healthy}
+      sM2: {condition: service_healthy}
+      sM3: {condition: service_healthy}
+      sL1: {condition: service_healthy}
+      sL2: {condition: service_healthy}
+      sL3: {condition: service_healthy}
+      sF1: {condition: service_healthy}
+      sF2: {condition: service_healthy}
+      sF3: {condition: service_healthy}
+      mongos: {condition: service_started}
+
+  # ---------------- tools (same image as the baseline) ----------------
+  tools:
+    image: riphah-baseline-tools:latest
+    build: ./tools
+    profiles: ["tools"]
+    environment:
+      # Only the connection string differs from the baseline: the workload talks to mongos.
+      MONGO_URI: "mongodb://mongos:27017/"
+    volumes:
+      - ./:/work
+    working_dir: /work
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+
+volumes:
+  cfg1-data:
+  sM1-data:
+  sM2-data:
+  sM3-data:
+  sL1-data:
+  sL2-data:
+  sL3-data:
+  sF1-data:
+  sF2-data:
+  sF3-data:

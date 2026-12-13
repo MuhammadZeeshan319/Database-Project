@@ -1,0 +1,5 @@
+clients,baseline_ops_s,cluster_ops_s,throughput_change_pct,baseline_avg_ms,cluster_avg_ms,baseline_p95_ms,cluster_p95_ms,p95_change_pct,baseline_errors,cluster_errors
+1,217.2,20.0,-90.8,4.95,51.69,16.0,220.16,1276.0,0,0
+4,403.1,41.3,-89.8,9.99,99.87,39.15,429.5,997.1,0,0
+8,310.8,46.6,-85.0,26.78,178.03,134.5,788.48,486.2,0,0
+16,415.4,31.3,-92.5,38.58,637.8,162.57,2020.76,1143.0,0,12

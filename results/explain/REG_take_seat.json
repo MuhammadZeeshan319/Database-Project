@@ -1,0 +1,273 @@
+{
+ "command": {
+  "findAndModify": "courses",
+  "query": {
+   "_id": "L-PS218",
+   "$expr": {
+    "$lt": [
+     "$enrolled",
+     "$capacity"
+    ]
+   }
+  },
+  "update": {
+   "$inc": {
+    "enrolled": 0
+   }
+  }
+ },
+ "explain": {
+  "queryPlanner": {
+   "mongosPlannerVersion": 1,
+   "winningPlan": {
+    "stage": "SINGLE_SHARD",
+    "shards": [
+     {
+      "shardName": "rsM",
+      "connectionString": "rsM/sM1:27017,sM2:27017,sM3:27017",
+      "serverInfo": {
+       "host": "c116e5293672",
+       "port": 27017,
+       "version": "7.0.45",
+       "gitVersion": "a52313e13ab55c9bddf7c3ff91dab286fa381796"
+      },
+      "namespace": "riphah.courses",
+      "indexFilterSet": false,
+      "parsedQuery": {
+       "$and": [
+        {
+         "_id": {
+          "$eq": "L-PS218"
+         }
+        },
+        {
+         "$expr": {
+          "$lt": [
+           "$enrolled",
+           "$capacity"
+          ]
+         }
+        }
+       ]
+      },
+      "queryHash": "74F79194",
+      "planCacheKey": "3CE3C279",
+      "optimizationTimeMillis": 3,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+       "stage": "UPDATE",
+       "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+         "$expr": {
+          "$lt": [
+           "$enrolled",
+           "$capacity"
+          ]
+         }
+        },
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "_id": 1
+         },
+         "indexName": "_id_",
+         "isMultiKey": false,
+         "isUnique": true,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "_id": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ]
+         }
+        }
+       }
+      },
+      "rejectedPlans": []
+     }
+    ]
+   }
+  },
+  "executionStats": {
+   "nReturned": 1,
+   "executionTimeMillis": 18,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "stage": "SINGLE_SHARD",
+    "nReturned": 1,
+    "executionTimeMillis": 18,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "totalChildMillis": 4,
+    "shards": [
+     {
+      "shardName": "rsM",
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 4,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+       "stage": "UPDATE",
+       "nReturned": 1,
+       "executionTimeMillisEstimate": 0,
+       "works": 2,
+       "advanced": 1,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 0,
+       "restoreState": 0,
+       "isEOF": 1,
+       "nMatched": 1,
+       "nWouldModify": 1,
+       "nWouldUpsert": 0,
+       "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+         "$expr": {
+          "$lt": [
+           "$enrolled",
+           "$capacity"
+          ]
+         }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 0,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+         "stage": "IXSCAN",
+         "nReturned": 1,
+         "executionTimeMillisEstimate": 0,
+         "works": 1,
+         "advanced": 1,
+         "needTime": 0,
+         "needYield": 0,
+         "saveState": 1,
+         "restoreState": 1,
+         "isEOF": 0,
+         "keyPattern": {
+          "_id": 1
+         },
+         "indexName": "_id_",
+         "isMultiKey": false,
+         "isUnique": true,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "_id": [
+           "[\"L-PS218\", \"L-PS218\"]"
+          ]
+         },
+         "keysExamined": 1,
+         "seeks": 1,
+         "dupsTested": 0,
+         "dupsDropped": 0
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "serverInfo": {
+   "host": "a0f0520913ed",
+   "port": 27017,
+   "version": "7.0.45",
+   "gitVersion": "a52313e13ab55c9bddf7c3ff91dab286fa381796"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "command": {
+   "findAndModify": "courses",
+   "query": {
+    "_id": "L-PS218",
+    "$expr": {
+     "$lt": [
+      "$enrolled",
+      "$capacity"
+     ]
+    }
+   },
+   "update": {
+    "$inc": {
+     "enrolled": 0
+    }
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "boKKClFGSKiZbBdoveW4rw==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1797181110,
+      "i": 1
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "riphah"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+   "clusterTime": {
+    "$timestamp": {
+     "t": 1797181110,
+     "i": 1
+    }
+   },
+   "signature": {
+    "hash": {
+     "$binary": {
+      "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "subType": "00"
+     }
+    },
+    "keyId": 0
+   }
+  },
+  "operationTime": {
+   "$timestamp": {
+    "t": 1797181101,
+    "i": 2
+   }
+  }
+ }
+}

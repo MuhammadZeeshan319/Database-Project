@@ -1,0 +1,30 @@
+{
+  "repo": "https://github.com/MuhammadZeeshan319/Database-Project",
+  "hardware": "Intel Core i5-5300U laptop (2 cores, 4 threads, 2.3 GHz), Windows 10, Docker Desktop VM with 4 vCPU and 4 GB. The load generator shares this CPU with MongoDB",
+  "hardware_short": "i5-5300U laptop (2 cores)",
+  "bottleneck": [
+    "**Saturation and bottleneck.** Throughput almost doubles from 1 to 4 clients (217 to 403 ops/s) and then stays flat at about 400 ops/s, while average latency rises from 10 ms to 39 ms and p95 from 39 ms to 163 ms. Adding clients now only lengthens the queue: 16 clients ÷ 38.6 ms ≈ 414 ops/s, which matches the measured throughput (Little's law). During the runs MongoDB used about 1.5 of its 2 CPUs and the load generator about 1.3, together filling the laptop's 2 physical cores. **The single machine's CPU is the bottleneck.** The 8-client point is lower and has the largest spread (sd 76 ops/s). We attribute it to other programs running on the shared laptop and report it as measured rather than discarding it.",
+    "**The critical operation is the most expensive part.** Registration is 10% of operations but about 49% of all client waiting time at 16 clients (186 ms on average, 8 times a Q2 read), because each one is a transaction with two writes and a journal flush. **Where we expect the cluster's bottleneck:** (1) registration, which on a 3-node replica set must also wait for a secondary to acknowledge (`w:\"majority\"`), and in about 20% of cases commits across two shards; (2) the Main shard, which holds 50% of students and traffic. Because Deliverable 2 runs all 13 containers on the same laptop, sharding cannot add CPU there, so we expect read throughput to stay about level and the critical operation to become slower. The gain from sharding is that Lahore and Faisalabad load moves off Main's server, which only shows when shards run on separate machines."
+  ],
+  "targets": [
+    ["**T1 No lost registrations**", "Kill any one node, including a shard primary, during a 16-client run: **0** acknowledged registrations lost. Checked by comparing the client's log of acknowledged registrations with the enrollments in the database."],
+    ["**T2 Pause ≤ 15 s**", "After a primary is killed, writes on that shard resume within **15 s**: default election timeout 10 s, election about 2 s, plus driver retry. A student re-clicking \"register\" after a few seconds is acceptable during registration week; a minute is not."],
+    ["**T3 Failure stays local**", "While one shard fails over, operations on the other two campuses' shards see **0 errors**. This is the point of giving each campus its own shard."],
+    ["**T4 No overbooking**", "After any test, for every course `enrolled ≤ capacity` and `enrolled` equals the number of registered enrollments, under 16 concurrent clients."],
+    ["**T5 Performance**", "On the same laptop, Q2 p95 at 16 clients **≤ 70 ms** (baseline 69.9 ms) and registration p95 **≤ 875 ms** (2 times the baseline 437 ms, allowing for the majority acknowledgement and two-phase commit)."]
+  ],
+  "slide_results_title": "Baseline: saturated at about 400 ops/s from 4 clients",
+  "slide_results_notes": "Throughput doubles from 1 to 4 clients and then flattens while latency rises 4 times: the queue grows. Little's law check: 16 / 0.0386 s = 414 ops/s. CPU samples show MongoDB at about 1.5 of 2 CPUs and the load generator at about 1.3, filling the laptop's 2 cores. The 8-client dip has the largest sd and we attribute it to other programs on the shared laptop.",
+  "slide_bottleneck": [
+    "Now: the machine's CPU. MongoDB and the client together fill the laptop's 2 cores",
+    "Registration: 10% of ops but about 49% of waiting time (transaction + journal flush)",
+    "In the cluster: registration gets slower (majority ack plus about 20% cross-shard 2PC)",
+    "Main shard carries 50% of data and traffic"
+  ],
+  "slide_targets": [
+    ["0", "acknowledged registrations lost when any one node is killed"],
+    ["≤ 15 s", "write pause after a primary fails (10 s election timeout + retry)"],
+    ["0", "errors on the other campuses' shards during a failover"],
+    ["0", "overbooked courses: enrolled ≤ capacity always"]
+  ]
+}

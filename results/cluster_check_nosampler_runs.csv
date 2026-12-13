@@ -1,0 +1,3 @@
+label,repeat,clients,duration_s,ops,throughput_ops_s,avg_latency_ms,p95_latency_ms,p99_latency_ms,rejected,errors
+cluster_check_nosampler,1,1,60,1222,20.4,45.805,120.786,511.945,0,0
+cluster_check_nosampler,1,16,60,2321,38.7,376.267,1195.207,9950.077,0,0
