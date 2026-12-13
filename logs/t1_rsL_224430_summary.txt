@@ -1,0 +1,5 @@
+T1 run t1_rsL_224430: killed sL1 (primary of rsL) at 2026-12-13T17:45:20.735913647Z
+  campus M: 876 ops, 876 acknowledged (175 registrations), stored 876, LOST 0, errors 0, stored-but-not-acked 0, longest pause 0.87 s (starting -7.0 s from kill), longest single op 0.87 s
+  campus L (killed shard): 415 ops, 415 acknowledged (83 registrations), stored 415, LOST 0, errors 0, stored-but-not-acked 0, longest pause 16.91 s (starting -1.9 s from kill), longest single op 16.91 s
+  campus F: 470 ops, 470 acknowledged (94 registrations), stored 470, LOST 0, errors 0, stored-but-not-acked 0, longest pause 1.63 s (starting -21.8 s from kill), longest single op 1.63 s
+TOTAL acknowledged 1761, lost 0

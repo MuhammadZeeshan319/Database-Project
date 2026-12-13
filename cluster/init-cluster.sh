@@ -12,7 +12,7 @@ initiate() {          # initiate <rsName> <isConfigServer> <host1> [host2 ...]
   local rs=$1 cfg=$2; shift 2
   local members="" i=0
   for h in "$@"; do
-    members+="{_id: $i, host: '$h:27017', priority: $([ $i -eq 0 ] && echo 2 || echo 1)},"
+    members+="{_id: $i, host: '$h:27017', priority: 1},"
     i=$((i+1))
   done
   mongosh --quiet "mongodb://$1:27017/?directConnection=true" --eval "

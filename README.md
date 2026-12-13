@@ -1,4 +1,4 @@
-# Riphah Distributed Database — Deliverables 1 and 2: Design, Baseline and Distributed Build
+# Riphah Distributed Database — Design, Build, and Break a Distributed Database
 
 Advanced Database Systems project. Team: Muhammad Zeeshan (56038), Farhan Ahmed (56193), Subhan Ahmed (55572).
 
@@ -151,6 +151,37 @@ of every shard hold identical counts. Q2 is routed to one shard; the course rost
 majority acknowledgement (23 vs 6 ms), two-phase commit for the 50 % of registrations that are cross-shard
 (152 vs 27 ms), and 11 mongo processes sharing 2 CPU cores, which also caused elections with nothing killed
 (`results/cluster_elections.csv`). See the build report for the full analysis.
+
+## Deliverable 3: break it and prove it
+
+All tests run against the running cluster from Deliverable 2 (`docker compose -f docker-compose.cluster.yml up -d`
+and the data loaded). Run them from the repository root in Git Bash. Raw per-operation logs go to `logs/`,
+summaries to `results/`.
+
+| Test | Command | Result file |
+|---|---|---|
+| Find a shard's primary (live demo) | `bash tests/find_primary.sh rsL` | |
+| **T1** kill a shard primary under load | `bash tests/t1_primary_failure.sh rsL` (or `rsM`, `rsF`) | `results/t1_results.csv`, `logs/t1_*` |
+| **T2** partition, w:1 vs w:"majority" | `bash tests/t2_partition.sh 1` then `bash tests/t2_partition.sh majority` | `results/t2_results.csv`, `logs/t2_*` |
+| **T3** 8 clients race for the last seat | `docker compose -f docker-compose.cluster.yml run --rm tools python src/t3_last_seat.py --mode safe` (and `--mode unsafe`) | `results/t3_results.csv`, `logs/t3_*` |
+| **T4** config server and mongos as single points of failure | `bash tests/t4_spof.sh` | `results/t4_results.csv`, `logs/t4_*` |
+| Seat rule after all tests | `docker compose -f docker-compose.cluster.yml run --rm tools python src/check_invariants.py` | `results/invariants_after_tests.csv` |
+
+Results on the test laptop:
+
+- **T1:** 0 of 3,326 acknowledged writes lost when the primary of rsL or rsM was killed. The longest pause on the
+  killed shard was 16.9 s (rsL) and 21.0 s (rsM). Killing rsL did not disturb Main or Faisalabad; killing rsM paused
+  every campus, because every registration updates a course, and courses live on rsM.
+- **T2:** with `w:1` the isolated primary acknowledged registrations for 9.8 s, and 332 acknowledged registrations
+  were rolled back when it rejoined. With `w:"majority"` nothing was acknowledged during the partition and 0 were lost.
+- **T3:** with the conditional atomic update, exactly 1 of 8 clients won the last seat in each of 20 rounds; with
+  read-check-write, 120 students got 20 seats (100 oversold) and the counter still showed the courses as full.
+- **T4:** with the config server down, reads and writes through mongos failed and sharding timed out; a mongos
+  restarted while it was down never served again. Recovery took 6 s after the config server restarted.
+- After all tests, all 900 courses satisfy `enrolled <= capacity` and `enrolled` = number of registrations.
+
+Documents: `docs/Final_Report_Deliverable3.pdf` (5 pages with cover, includes the scorecard),
+`docs/Slides_Deliverable3.pptx` (8 slides), `docs/Individual_Reflections_Deliverable3.docx` (one section per member).
 
 ## Contributors
 

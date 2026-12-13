@@ -1,0 +1,13 @@
+[22:44:39] rsL primary is sL1; run t1_rsL_224430
+[22:45:18] docker compose kill sL1
+[22:45:22] killed at 2026-12-13T17:45:20.735913647Z (container clock, UTC)
+[22:45:38] new primary: sL3
+[17:44:52] writing for 90 s with 3 threads (M, L, F)
+[17:46:22] done: 1761 operations -> logs/t1_rsL_224430_ops.csv
+[22:46:29] restarting sL1 (it rejoins as a secondary)
+time="2026-12-13T22:46:35+05:00" level=warning msg="Found orphan containers (riphah-ev, riphah-gen) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+T1 run t1_rsL_224430: killed sL1 (primary of rsL) at 2026-12-13T17:45:20.735913647Z
+  campus M: 876 ops, 876 acknowledged (175 registrations), stored 876, LOST 0, errors 0, stored-but-not-acked 0, longest pause 0.87 s (starting -7.0 s from kill), longest single op 0.87 s
+  campus L (killed shard): 415 ops, 415 acknowledged (83 registrations), stored 415, LOST 0, errors 0, stored-but-not-acked 0, longest pause 16.91 s (starting -1.9 s from kill), longest single op 16.91 s
+  campus F: 470 ops, 470 acknowledged (94 registrations), stored 470, LOST 0, errors 0, stored-but-not-acked 0, longest pause 1.63 s (starting -21.8 s from kill), longest single op 1.63 s
+TOTAL acknowledged 1761, lost 0

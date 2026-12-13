@@ -1,0 +1,22 @@
+[22:51:56] rsM primary is sM1; run t2_wmajority_225149; writeConcern w:majority
+[22:52:08] docker network disconnect riphah-cluster_default riphah-cluster-sM1-1   (isolated for 35 s)
+[22:52:33] majority side: new primary is sM3
+[22:52:47] isolated node thinks it is: SECONDARY
+[22:52:57] docker network connect riphah-cluster_default riphah-cluster-sM1-1
+[22:53:03] waiting for sM1 to rejoin and roll back...
+[22:53:15] sM1 is SECONDARY; rollback files: 2
+time="2026-12-13T22:53:21+05:00" level=warning msg="Found orphan containers (riphah-ev, riphah-gen) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+  run                          t2_wmajority_225149
+  write_concern                w:majority
+  isolated_member              sM1
+  partition_s                  35
+  acked_before_partition       24
+  survived_before              24
+  acked_during_partition       0
+  survived_during              0
+  acked_total                  24
+  survived_total               24
+  acknowledged_lost            0
+  last_ack_after_isolation_s   0
+  errors                       51
+  error_types                  NotWritablePrimary:50 WriteConcernFailed:1

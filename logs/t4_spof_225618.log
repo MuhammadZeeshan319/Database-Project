@@ -1,0 +1,9 @@
+[22:56:19] phase 1: healthy cluster
+phase=healthy  seconds=20  reads_ok=336  reads_failed=0  writes_ok=335  writes_failed=0  last_error=  metadata_op_shardCollection=succeeded
+[22:56:55] phase 2: docker compose kill cfg1 (the only config server)
+phase=config_down  seconds=20  reads_ok=0  reads_failed=2  writes_ok=0  writes_failed=1  last_error=OperationFailure  metadata_op_shardCollection=failed (NetworkTimeout)
+[22:57:42] phase 3: restart mongos while the config server is still down
+phase=config_down_mongos_restarted  seconds=20  reads_ok=0  reads_failed=2  writes_ok=0  writes_failed=1  last_error=ServerSelectionTimeoutError  metadata_op_shardCollection=not tried
+[22:58:38] phase 4: start cfg1 again
+[22:58:56] mongos serves data again after 6 s
+phase=recovered  seconds=20  reads_ok=374  reads_failed=0  writes_ok=374  writes_failed=0  last_error=  metadata_op_shardCollection=not tried

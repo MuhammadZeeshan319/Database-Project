@@ -1,0 +1,7 @@
+run,killed,shard,campus,target_shard,ops,acked,acked_registrations,stored_of_acked,lost,errors,stored_but_not_acked,longest_pause_s,pause_starts_after_kill_s,first_ack_after_kill_s,longest_single_op_s
+t1_rsL_224430,sL1,rsL,M,False,876,876,175,876,0,0,0,0.87,-7.01,0.04,0.87
+t1_rsL_224430,sL1,rsL,L,True,415,415,83,415,0,0,0,16.91,-1.89,15.03,16.91
+t1_rsL_224430,sL1,rsL,F,False,470,470,94,470,0,0,0,1.63,-21.83,0.84,1.63
+t1_rsM_224701,sM1,rsM,M,True,720,719,144,719,0,1,1,20.96,-0.64,20.31,15.44
+t1_rsM_224701,sM1,rsM,L,False,460,459,91,459,0,1,1,22.7,-1.28,21.42,16.11
+t1_rsM_224701,sM1,rsM,F,False,388,387,76,387,0,1,0,20.59,-0.17,20.42,20.36

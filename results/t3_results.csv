@@ -1,0 +1,3 @@
+mode,clients,rounds,registrations_granted,rounds_oversold,extra_seats_sold,rounds_counter_wrong,max_enrolled_over_capacity,errors
+safe,8,20,20,0,0,0,0,0
+unsafe,8,20,120,20,100,20,0,0

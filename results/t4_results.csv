@@ -1,0 +1,7 @@
+phase,seconds,reads_ok,reads_failed,writes_ok,writes_failed,last_error,metadata_op_shardCollection
+healthy,20,336,0,335,0,,succeeded
+config_down,20,0,2,0,1,OperationFailure,failed (NetworkTimeout)
+config_down_mongos_restarted,20,0,2,0,1,ServerSelectionTimeoutError,not tried
+recovered,20,374,0,374,0,,not tried
+config_down_repeat,10,0,1,0,1,"WriteError: Write results unavailable from failing to target a host in the shard rsL :: caused by :: Could not find host matching read preference { mode: ""nearest",not tried
+recovered_repeat,5,11,0,11,0,,not tried

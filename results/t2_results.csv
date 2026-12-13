@@ -1,0 +1,3 @@
+run,write_concern,isolated_member,partition_s,acked_before_partition,survived_before,acked_during_partition,survived_during,acked_total,survived_total,acknowledged_lost,last_ack_after_isolation_s,errors,error_types
+t2_w1_225022,w:1,sM2,35,135,117,314,0,449,117,332,9.8,80,NotWritablePrimary:80
+t2_wmajority_225149,w:majority,sM1,35,24,24,0,0,24,24,0,0,51,NotWritablePrimary:50 WriteConcernFailed:1
